@@ -21,6 +21,7 @@ To combat this, a master copy of the weights is stored in FP32. This is converte
 Here, we can see the benefit of keeping the FP32 copy of the weights. As the learning rate is often small, when multiplied by the weight gradients they can often be tiny values. For FP16, any number with magnitude smaller than 2^(-24) will be equated to zero as it cannot be represented (this is the **denormalized limit for FP16**). Therefore, by completing the updates in FP32, these update values can be preserved.
 ## Loss scaling
 Although mixed-precision training solved, in the most part, the issue of preserving accuracy, experiments showed that there were cases where small gradient values occurred, even before being multiplied by the learning rate.
+![1_re_VnoLEk-yXKtXuQuu2aA](https://user-images.githubusercontent.com/74295283/186173737-c48ba207-6887-4860-bb76-65f7741547e2.png)
 
 The NVIDIA team showed that, although values **below 2^-27 were mainly irrelevant to training**, there were **values in the range [2^-27, 2^-24) which were important to preserve**, but **outside of the limit of FP16**, equating them to zero during the training iteration. This problem, where gradients are equated to zero due to precision limits, is known as underflow.
 The use of both FP16 and FP32 is the reason this technique is called mixed-precision training.
